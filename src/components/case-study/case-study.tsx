@@ -8,6 +8,7 @@ import { MediaPlaceholder } from "@/components/sections/projects/projects.styles
 import { nextProjects, projectTransitionName, type Project } from "@/config/projects";
 import { BackLink } from "./back-link";
 import { CaseStudyScene } from "./case-study-scene";
+import { galleryCell } from "./gallery-layout";
 import { CaseStudyWaves } from "./case-study-waves";
 import {
   Aside,
@@ -26,6 +27,8 @@ import {
   Hero,
   Lead,
   Main,
+  ModuleItem,
+  ModuleList,
   More,
   MoreGrid,
   MoreTitle,
@@ -135,19 +138,39 @@ export function CaseStudy({ project }: { project: Project }) {
         </Frame>
       </Hero>
 
+      {caseStudy.modules?.length ? (
+        <Section aria-labelledby="modulos-titulo">
+          <Frame>
+            <SectionTitle id="modulos-titulo">Módulos em destaque</SectionTitle>
+            <ModuleList>
+              {caseStudy.modules.map((module) => (
+                <ModuleItem key={module.name} data-module="">
+                  <h3>{module.name}</h3>
+                  <p>{module.description}</p>
+                </ModuleItem>
+              ))}
+            </ModuleList>
+          </Frame>
+        </Section>
+      ) : null}
+
       <Section aria-labelledby="galeria-titulo">
         <Frame>
           <SectionTitle id="galeria-titulo">Do projeto</SectionTitle>
           <Gallery>
             {gallery.map((src, index) => (
-              <Shot key={src ?? index} data-shot="">
+              <Shot key={src ?? index} data-shot="" cell={galleryCell(index, gallery.length)}>
                 <div>
                   {src ? (
                     <Image
                       src={src}
                       alt={`${project.title}: imagem ${index + 1}`}
                       fill
-                      sizes={index === 0 ? "(min-width: 1440px) 1280px, 100vw" : "(min-width: 768px) 50vw, 100vw"}
+                      sizes={
+                        ["largo", "faixa"].includes(galleryCell(index, gallery.length))
+                          ? "(min-width: 1440px) 1280px, 100vw"
+                          : "(min-width: 768px) 50vw, 100vw"
+                      }
                       quality={90}
                     />
                   ) : (

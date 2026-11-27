@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1080" viewBox="0 0 1440 1080">
+  <title>qg-dnv · capa · rival</title>
+  <rect id="quadro" width="1440" height="1080" rx="0" fill="#CFCFCC"/>
+  <g id="A">
+    <rect x="20" y="20" width="338" height="512" rx="12" fill="#E4E4E2"/>
+    <text x="38" y="78" font-family="Inter, Helvetica, Arial" font-size="40" font-weight="600" fill="#9A9A96">A</text>
+    <text x="38" y="492" font-family="Inter, Helvetica, Arial" font-size="14" fill="#8A8A86">338 × 512 px · @2x 676 × 1024</text>
+    <text x="38" y="512" font-family="Inter, Helvetica, Arial" font-size="12" fill="#A3A39F">≈ 2:3 · celular / retrato</text>
+  </g>
+  <g id="B">
+    <rect x="374" y="20" width="338" height="336" rx="12" fill="#E4E4E2"/>
+    <text x="392" y="78" font-family="Inter, Helvetica, Arial" font-size="40" font-weight="600" fill="#9A9A96">B</text>
+    <text x="392" y="316" font-family="Inter, Helvetica, Arial" font-size="14" fill="#8A8A86">338 × 336 px · @2x 676 × 672</text>
+    <text x="392" y="336" font-family="Inter, Helvetica, Arial" font-size="12" fill="#A3A39F">≈ 1:1 · detalhe / marca</text>
+  </g>
+  <g id="C">
+    <rect x="728" y="20" width="338" height="336" rx="12" fill="#E4E4E2"/>
+    <text x="746" y="78" font-family="Inter, Helvetica, Arial" font-size="40" font-weight="600" fill="#9A9A96">C</text>
+    <text x="746" y="316" font-family="Inter, Helvetica, Arial" font-size="14" fill="#8A8A86">338 × 336 px · @2x 676 × 672</text>
+    <text x="746" y="336" font-family="Inter, Helvetica, Arial" font-size="12" fill="#A3A39F">≈ 1:1 · detalhe / marca</text>
+  </g>
+  <g id="D">
+    <rect x="1082" y="20" width="338" height="512" rx="12" fill="#E4E4E2"/>
+    <text x="1100" y="78" font-family="Inter, Helvetica, Arial" font-size="40" font-weight="600" fill="#9A9A96">D</text>
+    <text x="1100" y="492" font-family="Inter, Helvetica, Arial" font-size="14" fill="#8A8A86">338 × 512 px · @2x 676 × 1024</text>
+    <text x="1100" y="512" font-family="Inter, Helvetica, Arial" font-size="12" fill="#A3A39F">≈ 2:3 · celular / retrato</text>
+  </g>
+  <g id="E">
+    <rect x="20" y="548" width="338" height="336" rx="12" fill="#E4E4E2"/>
+    <text x="38" y="606" font-family="Inter, Helvetica, Arial" font-size="40" font-weight="600" fill="#9A9A96">E</text>
+    <text x="38" y="844" font-family="Inter, Helvetica, Arial" font-size="14" fill="#8A8A86">338 × 336 px · @2x 676 × 672</text>
+    <text x="38" y="864" font-family="Inter, Helvetica, Arial" font-size="12" fill="#A3A39F">≈ 1:1 · detalhe / marca</text>
+  </g>
+  <g id="F">
+    <rect x="374" y="372" width="692" height="512" rx="12" fill="#E4E4E2"/>
+    <text x="392" y="430" font-family="Inter, Helvetica, Arial" font-size="40" font-weight="600" fill="#9A9A96">F</text>
+    <text x="392" y="844" font-family="Inter, Helvetica, Arial" font-size="14" fill="#8A8A86">692 × 512 px · @2x 1384 × 1024</text>
+    <text x="392" y="864" font-family="Inter, Helvetica, Arial" font-size="12" fill="#A3A39F">≈ 4:3 · desktop / MacBook</text>
+  </g>
+  <g id="G">
+    <rect x="1082" y="548" width="338" height="512" rx="12" fill="#E4E4E2"/>
+    <text x="1100" y="606" font-family="Inter, Helvetica, Arial" font-size="40" font-weight="600" fill="#9A9A96">G</text>
+    <text x="1100" y="1020" font-family="Inter, Helvetica, Arial" font-size="14" fill="#8A8A86">338 × 512 px · @2x 676 × 1024</text>
+    <text x="1100" y="1040" font-family="Inter, Helvetica, Arial" font-size="12" fill="#A3A39F">≈ 2:3 · celular / retrato</text>
+  </g>
+  <g id="H">
+    <rect x="20" y="900" width="338" height="160" rx="12" fill="#E4E4E2"/>
+    <text x="38" y="943.6" font-family="Inter, Helvetica, Arial" font-size="25.6" font-weight="600" fill="#9A9A96">H</text>
+    <text x="38" y="1020" font-family="Inter, Helvetica, Arial" font-size="14" fill="#8A8A86">338 × 160 px · @2x 676 × 320</text>
+    <text x="38" y="1040" font-family="Inter, Helvetica, Arial" font-size="12" fill="#A3A39F">2.11:1 · faixa / tipografia</text>
+  </g>
+  <g id="I">
+    <rect x="374" y="900" width="338" height="160" rx="12" fill="#E4E4E2"/>
+    <text x="392" y="943.6" font-family="Inter, Helvetica, Arial" font-size="25.6" font-weight="600" fill="#9A9A96">I</text>
+    <text x="392" y="1020" font-family="Inter, Helvetica, Arial" font-size="14" fill="#8A8A86">338 × 160 px · @2x 676 × 320</text>
+    <text x="392" y="1040" font-family="Inter, Helvetica, Arial" font-size="12" fill="#A3A39F">2.11:1 · faixa / tipografia</text>
+  </g>
+  <g id="J">
+    <rect x="728" y="900" width="338" height="160" rx="12" fill="#E4E4E2"/>
+    <text x="746" y="943.6" font-family="Inter, Helvetica, Arial" font-size="25.6" font-weight="600" fill="#9A9A96">J</text>
+    <text x="746" y="1020" font-family="Inter, Helvetica, Arial" font-size="14" fill="#8A8A86">338 × 160 px · @2x 676 × 320</text>
+    <text x="746" y="1040" font-family="Inter, Helvetica, Arial" font-size="12" fill="#A3A39F">2.11:1 · faixa / tipografia</text>
+  </g>
+</svg>

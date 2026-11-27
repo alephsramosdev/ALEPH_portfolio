@@ -96,3 +96,51 @@ export function ClaudeLogo() {
     </Logo>
   );
 }
+
+/** Next.js: o círculo preto com o "N" (desenho simplificado). */
+export function NextLogo() {
+  return (
+    <Logo>
+      <circle cx="12" cy="12" r="11" fill="#A1A1AA" transform={OFFSET} />
+      <circle cx="12" cy="12" r="11" fill={INK} />
+      <path d="M8.4 16.8V7.2l8.4 11.2M15.6 7.2v6.4" fill="none" stroke="var(--logo-cut, #fff)" strokeWidth="1.5" strokeLinecap="round" />
+    </Logo>
+  );
+}
+
+/** SQL: o cilindro de banco de dados, no azul do PostgreSQL. */
+export function SqlLogo() {
+  const body = "M4 5.5c0-1.9 3.6-3.5 8-3.5s8 1.6 8 3.5v13c0 1.9-3.6 3.5-8 3.5s-8-1.6-8-3.5z";
+  return (
+    <Logo>
+      <path d={body} fill="#336791" transform={OFFSET} />
+      <g fill="none" stroke={INK} strokeWidth="1.2" strokeLinejoin="round">
+        <path d={body} />
+        <path d="M4 5.5c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5M4 12c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5" />
+      </g>
+    </Logo>
+  );
+}
+
+/** TypeScript: o quadrado azul com "TS". */
+export function TypeScriptLogo() {
+  return (
+    <Logo>
+      <rect x="1" y="1" width="22" height="22" rx="2" fill="#3178C6" transform={OFFSET} />
+      <rect x="1" y="1" width="22" height="22" rx="2" fill="none" stroke={INK} strokeWidth="1.2" />
+      <path d="M7 12.5h6M10 12.5V19M20 13.4c-.5-.7-1.3-1-2.1-1-1.1 0-1.9.6-1.9 1.5 0 2.1 4 1.3 4 3.6 0 1-.9 1.6-2.1 1.6-1 0-1.8-.4-2.3-1.1" fill="none" stroke={INK} strokeWidth="1.4" strokeLinecap="round" />
+    </Logo>
+  );
+}
+
+/** FastAPI: o raio dentro do círculo verde-azulado. */
+export function FastApiLogo() {
+  const bolt = "M13 3 6.5 13.2h4.6L10 21l7.5-10.6h-4.7z";
+  return (
+    <Logo>
+      <circle cx="12" cy="12" r="11" fill="#009688" transform={OFFSET} />
+      <circle cx="12" cy="12" r="11" fill="none" stroke={INK} strokeWidth="1.2" />
+      <path d={bolt} fill={INK} />
+    </Logo>
+  );
+}

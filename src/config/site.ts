@@ -51,26 +51,52 @@ export const siteConfig = {
     "React",
     "TypeScript",
   ],
-  /** E-mail de contato (botão "Enviar mensagem" e rodapé). */
+  /** E-mail de contato (Contato e rodapé). Vazio = não aparece. */
   email: "" as string,
+  /**
+   * WhatsApp do botão "Enviar mensagem": só dígitos, com país e DDD
+   * (ex.: "5511987654321"). Vazio = o botão usa o e-mail ou o LinkedIn.
+   */
+  whatsapp: "" as string,
   /** Ano do © no rodapé. */
   copyrightYear: 2026,
   /** Deixe vazio o que não existir; entradas vazias são ignoradas. */
   social: {
-    github: "" as string,
-    linkedin: "" as string,
-    instagram: "" as string,
+    github: "https://github.com/alephsramosdev" as string,
+    linkedin: "https://www.linkedin.com/in/aleph-ramos" as string,
+    instagram: "https://www.instagram.com/alephsramosdev" as string,
     /** Usuário do X sem @ (vai para twitter:creator). */
     x: "" as string,
   },
 } as const;
 
-/** Redes exibidas no contato e no rodapé (na ordem da referência). */
+/** Redes exibidas no contato e no rodapé (só as preenchidas, na ordem da referência). */
 export const contactLinks = [
   { label: "LinkedIn", url: siteConfig.social.linkedin },
   { label: "GitHub", url: siteConfig.social.github },
   { label: "Instagram", url: siteConfig.social.instagram },
-];
+].filter((link) => link.url.length > 0);
+
+const MESSAGE = "Olá, Aleph! Vi seu portfólio e quero conversar sobre um projeto.";
+
+/**
+ * Para onde vai o "Enviar mensagem": WhatsApp com a mensagem pronta; sem ele,
+ * e-mail com assunto e texto; sem ele, o LinkedIn; por último, o GitHub.
+ * `null` = nenhum canal configurado (o botão não aparece).
+ */
+export function contactAction(): { href: string; label: string; external: boolean } | null {
+  const { whatsapp, email, social } = siteConfig;
+  if (whatsapp) return { href: `https://wa.me/${whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(MESSAGE)}`, label: "Enviar mensagem", external: true };
+  if (email)
+    return {
+      href: `mailto:${email}?subject=${encodeURIComponent("Projeto pelo portfólio")}&body=${encodeURIComponent(MESSAGE)}`,
+      label: "Enviar mensagem",
+      external: false,
+    };
+  if (social.linkedin) return { href: social.linkedin, label: "Falar no LinkedIn", external: true };
+  if (social.github) return { href: social.github, label: "Ver meu GitHub", external: true };
+  return null;
+}
 
 /** URLs públicas de perfis, para `sameAs` no JSON-LD. */
 export const socialProfiles = [

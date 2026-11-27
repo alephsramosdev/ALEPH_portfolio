@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { Container } from "@/components/layout/container";
 import { Accent } from "@/components/ui/accent";
 import { FigmaButton } from "@/components/ui/figma/button";
@@ -9,19 +11,21 @@ import { HeroIntro } from "./hero-intro";
 import { HeroWheel, type WheelCard } from "./hero-wheel";
 import { Actions, Content, Glow, Headline, HeadlineLine, Lead } from "./hero.styles";
 
-/** Cards da roda: os projetos (pôster/foto quando houver, senão a cor). */
-const wheelCards: WheelCard[] = projects.map((project) => ({
-  id: project.slug,
-  title: project.title,
-  category: project.category,
-  tone: project.tone,
-  image:
-    project.media?.kind === "image"
-      ? project.media.src
-      : project.media?.kind === "video"
-        ? project.media.poster
-        : undefined,
-}));
+/** Cards da roda: só a versão mobile de cada projeto (num iPhone, na cor dele). */
+/** Imagem do card da roda: por enquanto o molde cinza (design/grids/<slug>/roda.svg). */
+const WHEEL_IMAGE = "molde-roda.png";
+const hasWheelImage = (slug: string) => existsSync(path.join(process.cwd(), "public/projects", slug, WHEEL_IMAGE));
+
+/** Projetos com imagem da roda primeiro; sem ela, o card usa o pôster na cor do projeto. */
+const wheelCards: WheelCard[] = projects
+  .map((project) => ({
+    id: project.slug,
+    title: project.title,
+    category: project.category,
+    tone: project.tone,
+    image: hasWheelImage(project.slug) ? `/projects/${project.slug}/${WHEEL_IMAGE}` : undefined,
+  }))
+  .sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)));
 
 /**
  * Título em 3 linhas fixas, uma cor da marca em cada: azul, marca-texto

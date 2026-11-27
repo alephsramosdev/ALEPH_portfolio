@@ -1,11 +1,13 @@
+import Image from "next/image";
 import { contactLinks, siteConfig } from "@/config/site";
 import {
-  BigName,
+  Avatar,
   Footer,
   Identity,
   NavLink,
   NavList,
   Row,
+  Signature,
   SocialList,
 } from "./site-footer.styles";
 
@@ -15,9 +17,9 @@ const nav = [
   { label: "Contato", href: "/#contato" },
 ];
 
-/** Rodapé do site: links em cima e o nome ao centro. Só HTML e CSS. */
+/** Rodapé do site: links em cima e a assinatura (foto + @) ao centro. */
 export function SiteFooter() {
-  const { name } = siteConfig.author;
+  const { name, avatar } = siteConfig.author;
   const { email, copyrightYear } = siteConfig;
 
   return (
@@ -33,11 +35,7 @@ export function SiteFooter() {
         <SocialList aria-label="Redes sociais">
           {contactLinks.map((link) => (
             <li key={link.label}>
-              <a
-                href={link.url || undefined}
-                target={link.url ? "_blank" : undefined}
-                rel={link.url ? "noopener noreferrer" : undefined}
-              >
+              <a href={link.url} target="_blank" rel="noopener noreferrer">
                 {link.label}
               </a>
             </li>
@@ -55,7 +53,10 @@ export function SiteFooter() {
         </nav>
       </Row>
 
-      <BigName>{name}</BigName>
+      <Signature href={siteConfig.social.instagram || undefined} target="_blank" rel="noopener noreferrer">
+        <Avatar>{avatar && <Image src={avatar} alt={name} fill sizes="40px" />}</Avatar>
+        @alephsramosdev
+      </Signature>
     </Footer>
   );
 }

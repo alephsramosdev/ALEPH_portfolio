@@ -10,8 +10,12 @@ import { ProjectPoster } from "@/components/sections/projects/project-poster";
 import { brandTones } from "@/styles/tokens/colors";
 
 /**
+ * Roda de cards girando atrás da hero. Os cards seguem em trio: um projeto
+ * (só a tela mobile), um card cru com um certificado e um número
+ * (certificações, cursos, anos de experiência).
+ *
  * Roda de cards girando atrás da hero, como na referência (Frameblox day09):
- * 16 cards em retrato num círculo de raio `--r` (≈47vw), centro no pé da
+ * 15 cards em retrato num círculo de raio `--r` (≈47vw), centro no pé da
  * hero, cada card acompanhando a curva. Uma volta por minuto, no sentido
  * horário. As medidas dos cards são proporcionais ao raio (210×250 em 682).
  */
@@ -49,10 +53,14 @@ const Viewport = styled.div(({ theme }) => ({
     // arredondam a borda fracionária da seção de jeitos diferentes, e sem
     // essa folga vazava 1px de card no pé da hero. A seção corta o excesso.
     inset: "-4px",
-    background: [
-      `linear-gradient(to bottom, transparent 48%, ${theme.colors.background} 94%)`,
-      `linear-gradient(to right, ${theme.colors.background}, transparent 9%, transparent 91%, ${theme.colors.background})`,
-    ].join(", "),
+    background: `linear-gradient(to bottom, transparent 48%, ${theme.colors.background} 94%)`,
+    // Laterais esfumadas só em telas largas; no celular a roda vai até a borda.
+    [theme.mq.md]: {
+      background: [
+        `linear-gradient(to bottom, transparent 48%, ${theme.colors.background} 94%)`,
+        `linear-gradient(to right, ${theme.colors.background}, transparent 9%, transparent 91%, ${theme.colors.background})`,
+      ].join(", "),
+    },
   },
 }));
 
@@ -113,6 +121,7 @@ const Face = styled("div", {
   "& img": { objectFit: "cover" },
 }));
 
+/** Um card por projeto, em volta do círculo. */
 const COUNT = 16;
 
 export function HeroWheel({ cards }: { cards: WheelCard[] }) {
@@ -125,7 +134,7 @@ export function HeroWheel({ cards }: { cards: WheelCard[] }) {
           {Array.from({ length: COUNT }, (_, index) => {
             const card = cards[index % cards.length];
             const angle = (360 / COUNT) * index;
-            // Só o card clicado recebe o nome da transição (o projeto se repete na roda).
+            // Só o card clicado recebe o nome da transição (o projeto pode se repetir na roda).
             const face = (
               <ProjectMorph slug={card.id} origin={`wheel-${index}`}>
                 <Face tone={card.tone} data-face="">
@@ -139,10 +148,7 @@ export function HeroWheel({ cards }: { cards: WheelCard[] }) {
             );
 
             return (
-              <Card
-                key={`${card.id}-${index}`}
-                style={{ transform: `rotate(${angle}deg) translateY(calc(-1 * var(--r)))` }}
-              >
+              <Card key={`${card.id}-${index}`} style={{ transform: `rotate(${angle}deg) translateY(calc(-1 * var(--r)))` }}>
                 {/* Abre o projeto com a mídia voando até a capa. A roda é
                     decorativa para leitores de tela (os mesmos projetos
                     estão na lista), por isso fica fora do Tab. */}

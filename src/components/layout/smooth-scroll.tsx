@@ -19,6 +19,24 @@ export function SmoothScroll() {
     lenis.on("scroll", ScrollTrigger.update);
     // Com as fontes finais carregadas, as alturas mudam: recalcula os gatilhos.
     void document.fonts.ready.then(() => ScrollTrigger.refresh());
+    /**
+     * A página muda de altura depois de montar: "carregar todos" os projetos,
+     * imagens, voltar de um projeto. Os gatilhos de rolagem guardam posições
+     * em px; sem recalcular, as seções de baixo (como o acordeão de
+     * Habilidades) disparam no lugar errado. Observa a altura do documento e
+     * recalcula tudo quando ela para de mudar.
+     */
+    let lastHeight = document.documentElement.scrollHeight;
+    let refreshTimer: ReturnType<typeof setTimeout> | undefined;
+    const heightObserver = new ResizeObserver(() => {
+      const height = document.documentElement.scrollHeight;
+      if (Math.abs(height - lastHeight) < 2) return;
+      lastHeight = height;
+      clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 150);
+    });
+    heightObserver.observe(document.body);
+
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
@@ -49,6 +67,8 @@ export function SmoothScroll() {
 
     return () => {
       document.removeEventListener("click", onClick, { capture: true });
+      heightObserver.disconnect();
+      clearTimeout(refreshTimer);
       gsap.ticker.remove(tick);
       lenis.destroy();
     };

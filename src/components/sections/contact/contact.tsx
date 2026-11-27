@@ -1,5 +1,5 @@
 import { FigmaButton } from "@/components/ui/figma/button";
-import { contactLinks, siteConfig } from "@/config/site";
+import { contactAction, contactLinks, siteConfig } from "@/config/site";
 import { SplitLetters, SplitWords } from "@/components/ui/split-letters";
 import { ContactScene } from "./contact-scene";
 import {
@@ -7,7 +7,15 @@ import {
   ButtonSpot,
   Card,
   CardSurface,
+  EdgeX,
+  EdgeY,
   Email,
+  Grip,
+  Invert,
+  Measure,
+  RightRail,
+  Selection,
+  TitleWrap,
   Intro,
   Offer,
   Reach,
@@ -19,21 +27,35 @@ import {
   Top,
 } from "./contact.styles";
 
-/** Mostrado enquanto o e-mail não for configurado em `siteConfig.email`. */
-const EMAIL_PLACEHOLDER = "seuemail@dominio.com";
-
 export function Contact() {
   const { email } = siteConfig;
-  const mailto = email ? `mailto:${email}` : undefined;
+  const action = contactAction();
 
   return (
     <ContactScene>
       <Card data-card="">
         <CardSurface data-surface="" aria-hidden />
         <Top>
-          <Title id="contato-titulo" aria-label="Contato" data-anim="title">
-            <SplitLetters copy={false}>Contato</SplitLetters>
-          </Title>
+          <TitleWrap data-select="">
+            <Title id="contato-titulo" aria-label="Contato" data-anim="title">
+              <SplitLetters copy={false}>Contato</SplitLetters>
+            </Title>
+            {/* Seleção do Figma arrastada pela rolagem, invertendo as cores. */}
+            <Selection aria-hidden data-select-box="">
+              <Invert />
+              <EdgeX data-edge="top" />
+              <EdgeX data-edge="bottom" />
+              <EdgeY data-edge="left" />
+              <Grip data-corner="tl" />
+              <Grip data-corner="bl" />
+              <RightRail>
+                <EdgeY data-edge="right" />
+                <Grip data-corner="tr" />
+                <Grip data-corner="br" />
+                <Measure data-select-size="" />
+              </RightRail>
+            </Selection>
+          </TitleWrap>
           <Intro data-anim="words">
             <SplitWords>
               Me conte o que você está construindo e para onde quer levar. Se
@@ -47,17 +69,17 @@ export function Contact() {
             <Socials>
               {contactLinks.map((link) => (
                 <li key={link.label} data-anim="link">
-                  <SocialLink
-                    href={link.url || undefined}
-                    target={link.url ? "_blank" : undefined}
-                    rel={link.url ? "noopener noreferrer" : undefined}
-                  >
+                  <SocialLink href={link.url} target="_blank" rel="noopener noreferrer">
                     {link.label}
                   </SocialLink>
                 </li>
               ))}
             </Socials>
-            <Email href={mailto} data-anim="email">{email || EMAIL_PLACEHOLDER}</Email>
+            {email && (
+              <Email href={`mailto:${email}`} data-anim="email">
+                {email}
+              </Email>
+            )}
           </Reach>
 
           <Offer>
@@ -69,11 +91,11 @@ export function Contact() {
               </SplitWords>
             </Statement>
             <Status data-anim="status">Agenda aberta para 2027</Status>
-            <ButtonSpot data-anim="cta">
-              <FigmaButton href={mailto ?? "#contato"}>
-                Enviar mensagem
-              </FigmaButton>
-            </ButtonSpot>
+            {action && (
+              <ButtonSpot data-anim="cta">
+                <FigmaButton href={action.href}>{action.label}</FigmaButton>
+              </ButtonSpot>
+            )}
           </Offer>
         </Bottom>
       </Card>

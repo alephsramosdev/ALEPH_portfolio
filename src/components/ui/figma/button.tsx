@@ -116,6 +116,8 @@ export function FigmaButton({ href, cursorName, children, transitionTypes }: Fig
         ) : (
           <ButtonAnchor
             href={href}
+            // Links de fora (WhatsApp, LinkedIn) abrem em outra aba.
+            {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             aria-label={children}
             data-figma="button"
             data-pressed={cursorName ? "" : undefined}

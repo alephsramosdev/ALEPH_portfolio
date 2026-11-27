@@ -1,6 +1,7 @@
 "use client";
 
 import styled from "@emotion/styled";
+import type { GalleryCell } from "./gallery-layout";
 import Link from "next/link";
 
 /**
@@ -188,6 +189,49 @@ export const Outcome = styled.div(({ theme }) => ({
   },
 }));
 
+/* ───────────── Módulos em destaque ───────────── */
+
+export const ModuleList = styled.ol(({ theme }) => ({
+  display: "grid",
+  gridTemplateColumns: "minmax(0, 1fr)",
+  columnGap: theme.space[8],
+  marginTop: theme.space[10],
+  padding: 0,
+  listStyle: "none",
+  counterReset: "modulo",
+  [theme.mq.md]: { gridTemplateColumns: "repeat(2, minmax(0, 1fr))" },
+  [theme.mq.lg]: { gridTemplateColumns: "repeat(3, minmax(0, 1fr))" },
+}));
+
+/** Um módulo: número, nome e uma linha do que ele faz. */
+export const ModuleItem = styled.li(({ theme }) => ({
+  counterIncrement: "modulo",
+  paddingBlock: theme.space[6],
+  borderTop: hairline,
+  "&::before": {
+    ...eyebrow,
+    content: 'counter(modulo, decimal-leading-zero)',
+    display: "block",
+    fontFamily: theme.fonts.mono,
+    letterSpacing: "0.08em",
+  },
+  "& h3": {
+    marginTop: theme.space[3],
+    fontSize: "1.125rem",
+    fontWeight: theme.fontWeights.regular,
+    lineHeight: 1.3,
+    letterSpacing: "-0.02em",
+    color: theme.colors.label,
+  },
+  "& p": {
+    marginTop: theme.space[2],
+    fontSize: "0.875rem",
+    fontWeight: theme.fontWeights.light,
+    lineHeight: 1.6,
+    color: `color-mix(in srgb, ${theme.colors.label} 80%, transparent)`,
+  },
+}));
+
 /* ───────────── Galeria ───────────── */
 
 export const Section = styled.section(({ theme }) => ({
@@ -202,27 +246,42 @@ export const SectionTitle = styled.h2(({ theme }) => ({
   color: theme.colors.label,
 }));
 
+/**
+ * Galeria editorial em 12 colunas, repetindo a cada 6 imagens:
+ * largo (16:9) · par de retratos (4:5) · faixa (2:1) · dupla 7 + 5 (4:3 e a
+ * mesma altura). No celular, uma coluna, cada célula com a sua proporção.
+ */
 export const Gallery = styled.div(({ theme }) => ({
   display: "grid",
   gridTemplateColumns: "minmax(0, 1fr)",
-  gap: theme.space[8],
+  gap: theme.space[6],
   marginTop: theme.space[10],
-  [theme.mq.md]: {
-    gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-    "& > :first-of-type": { gridColumn: "1 / -1" },
-  },
+  [theme.mq.md]: { gridTemplateColumns: "repeat(12, minmax(0, 1fr))" },
 }));
 
-/** Quadro 4:3 da galeria; a rolagem "abre" o recorte e assenta o zoom. */
-export const Shot = styled.figure(({ theme }) => ({
+const CELLS: Record<GalleryCell, { span: number; ratio: string; mobile: string }> = {
+  largo: { span: 12, ratio: "16 / 9", mobile: "4 / 3" },
+  retrato: { span: 6, ratio: "4 / 5", mobile: "4 / 5" },
+  faixa: { span: 12, ratio: "2 / 1", mobile: "16 / 9" },
+  "dupla-a": { span: 7, ratio: "4 / 3", mobile: "4 / 3" },
+  // Acompanha a altura da vizinha (dupla-a); no celular, quadrada.
+  "dupla-b": { span: 5, ratio: "auto", mobile: "1 / 1" },
+};
+
+/** Célula da galeria; a rolagem "abre" o recorte e assenta o zoom. */
+export const Shot = styled("figure", {
+  shouldForwardProp: (prop) => prop !== "cell",
+})<{ cell: GalleryCell }>(({ theme, cell }) => ({
   position: "relative",
   overflow: "hidden",
-  aspectRatio: "4 / 3",
+  aspectRatio: CELLS[cell].mobile,
   margin: 0,
   background: theme.colors.gray6,
   "& > div": { position: "absolute", inset: 0 },
   "& img": { objectFit: "cover" },
+  [theme.mq.md]: { gridColumn: `span ${CELLS[cell].span}`, aspectRatio: CELLS[cell].ratio },
 }));
+
 
 /* ───────────── Chamada ───────────── */
 
@@ -294,8 +353,6 @@ export const MoreLink = styled(Link)(({ theme }) => ({
   display: "block",
   color: "inherit",
   "&:hover p:first-of-type": { color: theme.colors.azure },
-  "& img, & video": { transition: `transform 0.8s ${theme.motion.easing.out}` },
-  [theme.mq.hover]: { "&:hover img, &:hover video": { transform: "scale(1.04)" } },
 }));
 
 export const MoreMedia = styled.div(({ theme }) => ({

@@ -76,17 +76,11 @@ export const MediaFrame = styled.div(({ theme }) => ({
   background: theme.colors.gray6,
 }));
 
-/** Camada interna da mídia: a rolagem dá zoom nela; o hover, na imagem. */
-export const MediaInner = styled.div(({ theme }) => ({
+/** Camada interna da mídia (a entrada na rolagem anima ela). */
+export const MediaInner = styled.div({
   position: "absolute",
   inset: 0,
-  "& img, & video": {
-    transition: `transform 0.8s ${theme.motion.easing.out}`,
-  },
-  [theme.mq.hover]: {
-    [`${Card}:hover & img, ${Card}:hover & video`]: { transform: "scale(1.04)" },
-  },
-}));
+});
 
 /** Espaço reservado colorido enquanto o projeto não tem mídia. */
 export const MediaPlaceholder = styled("div", {

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1000" viewBox="0 0 840 1000">
+  <title>atelie-milena-kerbage · roda · duplo</title>
+  <rect id="quadro" width="840" height="1000" fill="#CFCFCC"/>
+  <g id="A">
+    <rect x="16" y="16" width="808" height="640" rx="10" fill="#E4E4E2"/>
+    <text x="36" y="92" font-family="Inter, Helvetica, Arial" font-size="56" font-weight="600" fill="#9A9A96">A</text>
+    <text x="36" y="610" font-family="Inter, Helvetica, Arial" font-size="20" fill="#8A8A86">808 × 640 px</text>
+    <text x="36" y="636" font-family="Inter, Helvetica, Arial" font-size="16" fill="#A3A39F">@2x 1616 × 1280 · ≈ 5:4</text>
+  </g>
+  <g id="B">
+    <rect x="16" y="668" width="808" height="316" rx="10" fill="#E4E4E2"/>
+    <text x="36" y="732.24" font-family="Inter, Helvetica, Arial" font-size="44.24" font-weight="600" fill="#9A9A96">B</text>
+    <text x="36" y="938" font-family="Inter, Helvetica, Arial" font-size="20" fill="#8A8A86">808 × 316 px</text>
+    <text x="36" y="964" font-family="Inter, Helvetica, Arial" font-size="16" fill="#A3A39F">@2x 1616 × 632 · 2.56:1</text>
+  </g>
+</svg>

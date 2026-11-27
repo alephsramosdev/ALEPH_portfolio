@@ -33,7 +33,7 @@ export const CardSurface = styled.div(({ theme }) => ({
   position: "absolute",
   inset: 0,
   zIndex: -1,
-  background: theme.colors.mist,
+  background: theme.colors.white,
 }));
 
 /** Linha de cima: título enorme à esquerda, texto curto à direita. */
@@ -54,6 +54,98 @@ export const Title = styled.h2(({ theme }) => ({
   fontWeight: theme.fontWeights.bold,
   lineHeight: 0.9,
   letterSpacing: "-0.05em",
+}));
+
+/**
+ * Caixa de seleção do Figma que a rolagem arrasta sobre "Contato": por dentro
+ * ela inverte as cores (branco em `difference`: o fundo vira preto e o texto,
+ * branco); por fora, o contorno azul, as alças e a medida, como no editor.
+ *
+ * Tudo anda por transform, a partir de `--p` (0 → 1) que o ContactScene
+ * muda com a rolagem: o que está à direita fica num trilho que desliza
+ * `(p - 1) × 100%` da largura da caixa, o resto estica em `scaleX(p)`.
+ */
+export const TitleWrap = styled.div({
+  position: "relative",
+  alignSelf: "flex-start",
+  "--p": "1",
+});
+
+export const Selection = styled.div({
+  position: "absolute",
+  left: "44%",
+  top: "-12%",
+  width: "64%",
+  height: "128%",
+  pointerEvents: "none",
+});
+
+export const Invert = styled.span(({ theme }) => ({
+  position: "absolute",
+  inset: 0,
+  background: theme.colors.white,
+  mixBlendMode: "difference",
+  transformOrigin: "left center",
+  transform: "scaleX(var(--p))",
+}));
+
+/** Linhas de cima e de baixo do contorno (esticam com a caixa). */
+export const EdgeX = styled.span(({ theme }) => ({
+  position: "absolute",
+  left: 0,
+  width: "100%",
+  height: 1.5,
+  background: theme.colors.azure,
+  transformOrigin: "left center",
+  transform: "scaleX(var(--p))",
+  "&[data-edge='top']": { top: 0 },
+  "&[data-edge='bottom']": { bottom: 0 },
+}));
+
+/** Trilho do lado direito: borda, alças e medida andam juntos. */
+export const RightRail = styled.span({
+  position: "absolute",
+  inset: 0,
+  transform: "translateX(calc((var(--p) - 1) * 100%))",
+});
+
+export const EdgeY = styled.span(({ theme }) => ({
+  position: "absolute",
+  top: 0,
+  width: 1.5,
+  height: "100%",
+  background: theme.colors.azure,
+  "&[data-edge='left']": { left: 0 },
+  "&[data-edge='right']": { right: 0 },
+}));
+
+export const Grip = styled.span(({ theme }) => ({
+  position: "absolute",
+  width: 10,
+  height: 10,
+  background: theme.colors.white,
+  border: `1.5px solid ${theme.colors.azure}`,
+  "&[data-corner='tl']": { top: -4.25, left: -4.25 },
+  "&[data-corner='bl']": { bottom: -4.25, left: -4.25 },
+  "&[data-corner='tr']": { top: -4.25, right: -4.25 },
+  "&[data-corner='br']": { bottom: -4.25, right: -4.25 },
+}));
+
+export const Measure = styled.span(({ theme }) => ({
+  position: "absolute",
+  top: "calc(100% + 10px)",
+  right: 0,
+  transform: "translateX(50%)",
+  padding: "1px 6px",
+  borderRadius: 3,
+  background: theme.colors.azure,
+  color: theme.colors.white,
+  fontFamily: theme.fonts.sans,
+  fontSize: 11,
+  fontWeight: theme.fontWeights.light,
+  lineHeight: 1.5,
+  whiteSpace: "nowrap",
+  fontVariantNumeric: "tabular-nums",
 }));
 
 export const Intro = styled.p(({ theme }) => ({

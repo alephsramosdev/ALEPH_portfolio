@@ -5,7 +5,7 @@ import Link from "next/link";
 
 /**
  * Rodapé no creme da página (com o grão global, sem fundo escuro): links em
- * cima e o nome ao centro, embaixo.
+ * cima e a assinatura (foto + @) ao centro, embaixo.
  */
 export const Footer = styled.footer(({ theme }) => ({
   paddingTop: 80,
@@ -84,17 +84,29 @@ export const NavLink = styled(Link)(({ theme }) => ({
   "&:hover": { color: theme.colors.label },
 }));
 
-/**
- * Nome ao centro na fonte dos títulos do site (Instrument Serif, a mesma do
-* título da hero), numa fonte só e num tamanho contido, bem transparente.
- */
-export const BigName = styled.p(({ theme }) => ({
+/** No lugar do nome grande: a foto numa bolinha e o @ ao lado, ao centro. */
+export const Signature = styled.a(({ theme }) => ({
+  display: "flex",
+  width: "fit-content",
+  alignItems: "center",
+  gap: theme.space[3],
   marginTop: theme.space[16],
-  fontFamily: theme.fonts.serif,
-  fontWeight: theme.fontWeights.regular,
-  fontSize: "clamp(2.75rem, 1.8rem + 4vw, 5rem)",
-  lineHeight: 1,
-  letterSpacing: "-0.03em",
-  textAlign: "center",
-  color: `color-mix(in srgb, ${theme.colors.label} 18%, transparent)`,
+  marginInline: "auto",
+  fontSize: "1rem",
+  fontWeight: theme.fontWeights.medium,
+  letterSpacing: "-0.01em",
+  color: theme.colors.label,
+  transition: `opacity ${theme.motion.duration.base} ${theme.motion.easing.standard}`,
+  [theme.mq.hover]: { "&:hover": { opacity: 0.65 } },
+}));
+
+export const Avatar = styled.span(({ theme }) => ({
+  position: "relative",
+  flex: "none",
+  width: 40,
+  height: 40,
+  overflow: "hidden",
+  borderRadius: "50%",
+  background: theme.colors.gray6,
+  "& img": { objectFit: "cover" },
 }));

@@ -86,7 +86,8 @@ type SkillsAccordionProps = {
 /**
  * Lista em acordeão: um item aberto por vez. Com a rolagem, os itens abrem e
  * fecham um a um, de cima para baixo, enquanto a lista passa pela tela (de
- * quando o topo dela chega a 70% da tela até o pé chegar a 40%). Um clique
+ * quando o topo dela chega a 70% da tela até percorrer a altura dos títulos
+ * mais 45% da tela). Um clique
  * continua abrindo qualquer item; a rolagem só troca quando muda de faixa.
  */
 export function SkillsAccordion({ items, defaultOpen }: SkillsAccordionProps) {
@@ -100,7 +101,12 @@ export function SkillsAccordion({ items, defaultOpen }: SkillsAccordionProps) {
       ScrollTrigger.create({
         trigger: listRef.current,
         start: "top 70%",
-        end: "bottom 40%",
+        // Comprimento fixo (só os títulos, que não mudam de altura): abrir um
+        // item não desloca as faixas da rolagem nem dispara outro recálculo.
+        end: () => {
+          const titles = [...(listRef.current?.querySelectorAll("h3") ?? [])].reduce((sum, h) => sum + h.offsetHeight, 0);
+          return `+=${titles + window.innerHeight * 0.45}`;
+        },
         onUpdate: (self) => {
           const index = Math.min(items.length - 1, Math.floor(self.progress * items.length));
           if (index === scrollIndex.current) return;

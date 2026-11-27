@@ -49,6 +49,18 @@ export function CaseStudyScene({ slug, children }: { slug: string; children: Rea
           }),
       });
 
+      // Módulos: entram em sequência, uma vez, ao chegar na tela.
+      const modules = q<HTMLElement>("[data-module]");
+      if (modules.length) {
+        gsap.set(modules, { y: 24, autoAlpha: 0 });
+        ScrollTrigger.batch(modules, {
+          start: "top 90%",
+          once: true,
+          onEnter: (batch) =>
+            gsap.to(batch, { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.08, ease: "power3.out", clearProps: "transform" }),
+        });
+      }
+
       // Chamada final: o título sobe e o botão é desenhado como no Figma.
       const cta = q("[data-enter='cta']")[0];
       if (cta) {
