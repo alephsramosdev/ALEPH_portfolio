@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import type { BrandTone } from "@/styles/tokens/colors";
 
 /**
@@ -83,7 +84,7 @@ export type Project = {
 };
 
 /** Ordem de leitura: 1º à esquerda, 2º à direita, 3º à esquerda… */
-export const projects: Project[] = [
+const list: Project[] = [
   {
     slug: "erp-fast",
     accent: "#E1251B",
@@ -440,48 +441,54 @@ export const projects: Project[] = [
   },
   {
     slug: "recompre-joias",
+    accent: "#D7B053",
     title: "Recompre Joias",
     category: "E-commerce",
     kind: "ecommerce",
-    // Textos provisórios: revisar.
-    description: "Loja online de joias, com catálogo e compra simples.",
-    stack: "Web",
+    description:
+      "Vitrine de joias seminovas em ouro 18k e prata 925, com catálogo por tipo de peça e a compra fechada no grupo VIP e no WhatsApp.",
+    stack: "Next.js + React",
     year: 2026,
     tone: "yolk",
+    href: "https://www.recomprejoias.com.br",
     media: { kind: "image", src: "/projects/recompre-joias/molde-capa.png" },
     caseStudy: {
       client: "Recompre Joias",
       role: "Design e desenvolvimento",
-      scope: "Web",
-      lead: "Loja online de joias, com catálogo e compra simples.",
-      story: "Texto do estudo de caso em breve.",
-      problem: "Em breve.",
-      solution: "Em breve.",
-      result: "Em breve.",
-      gallery: ["/projects/recompre-joias/molde-galeria-1.png", "/projects/recompre-joias/molde-galeria-2.png", "/projects/recompre-joias/molde-galeria-3.png"],
+      scope: "Web, mobile, catálogo",
+      lead: "Joia de verdade por um preço acessível, apresentada com o cuidado de uma joalheria.",
+      story:
+        "Joia seminova precisa passar confiança antes de tudo. O site aposta no preto, no creme e em fotos grandes das peças, explica de onde vem cada joia e mostra o caminho da compra em *quatro passos*, do grupo VIP à entrega.",
+      problem: "Peças vendidas só pelo Instagram e pelo WhatsApp, sem um lugar que mostrasse o catálogo e passasse credibilidade.",
+      solution: "Site com o propósito da marca, joias personalizadas, catálogo de ouro e prata por tipo de peça e o passo a passo da compra.",
+      result: "O cliente chega ao WhatsApp já sabendo a peça que quer e confiando na procedência, com o pedido de orçamento a um clique.",
+      gallery: ["/projects/recompre-joias/molde-galeria-1.png", "/projects/recompre-joias/molde-galeria-2.png", "/projects/recompre-joias/molde-galeria-3.png", "/projects/recompre-joias/molde-galeria-4.png", "/projects/recompre-joias/molde-galeria-5.png", "/projects/recompre-joias/molde-galeria-6.png"],
     },
   },
   {
-    slug: "nury-viagens",
-    title: "Nury Viagens",
+    slug: "nuri-viagens",
+    accent: "#E087AB",
+    title: "Nuri Viagens",
     category: "Site",
     kind: "site",
-    // Textos provisórios: revisar.
-    description: "Site da agência de viagens, com roteiros e atendimento.",
-    stack: "Web",
+    description:
+      "Site da agência que leva doramaníacas para a Coreia do Sul: pacotes VIP e solo, assinatura para parcelar a viagem, a equipe e os depoimentos de quem já foi.",
+    stack: "Next.js + React",
     year: 2026,
-    tone: "azure",
-    media: { kind: "image", src: "/projects/nury-viagens/molde-capa.png" },
+    tone: "white",
+    href: "https://www.nuriviagens.com.br",
+    media: { kind: "image", src: "/projects/nuri-viagens/molde-capa.png" },
     caseStudy: {
-      client: "Nury Viagens",
+      client: "Nuri Viagens",
       role: "Design e desenvolvimento",
-      scope: "Web",
-      lead: "Site da agência de viagens, com roteiros e atendimento.",
-      story: "Texto do estudo de caso em breve.",
-      problem: "Em breve.",
-      solution: "Em breve.",
-      result: "Em breve.",
-      gallery: ["/projects/nury-viagens/molde-galeria-1.png", "/projects/nury-viagens/molde-galeria-2.png", "/projects/nury-viagens/molde-galeria-3.png"],
+      scope: "Web, mobile, pacotes",
+      lead: "Transformar a fantasia dos doramas em uma viagem que dá para planejar e pagar.",
+      story:
+        "Quem sonha com a Coreia chega cheia de referências de dorama. O site fala essa língua: fotos reais das viajantes, o coreano no fundo das seções, a equipe apresentada pelo nome e os pacotes comparados lado a lado, com o preço *parcelado* em destaque.",
+      problem: "Pacotes vendidos só por conversa no Instagram e no WhatsApp, com as mesmas dúvidas respondidas uma a uma.",
+      solution: "Site com os pacotes VIP e solo, a assinatura e a assessoria, a equipe, mais de mil clientes atendidos e os depoimentos com fotos da viagem.",
+      result: "As clientes chegam ao atendimento já com o pacote escolhido e confiando na agência, e o Instagram leva para um lugar só.",
+      gallery: ["/projects/nuri-viagens/molde-galeria-1.png", "/projects/nuri-viagens/molde-galeria-2.png", "/projects/nuri-viagens/molde-galeria-3.png", "/projects/nuri-viagens/molde-galeria-4.png", "/projects/nuri-viagens/molde-galeria-5.png", "/projects/nuri-viagens/molde-galeria-6.png"],
     },
   },
   {
@@ -537,6 +544,18 @@ export const projects: Project[] = [
     },
   },
 ];
+
+function withAsset(media: ProjectMedia | undefined): ProjectMedia | undefined {
+  if (!media) return media;
+  return media.kind === "image" ? { ...media, src: asset(media.src) } : { ...media, poster: asset(media.poster) };
+}
+
+/** Imagens com o endereço final (bucket R2 em produção; ver src/lib/asset.ts). */
+export const projects: Project[] = list.map((project) => ({
+  ...project,
+  media: withAsset(project.media),
+  caseStudy: { ...project.caseStudy, gallery: project.caseStudy.gallery?.map((src) => asset(src)) },
+}));
 
 /** Endereço da página de detalhe de um projeto. */
 export const projectPath = (slug: string) => `/projetos/${slug}` as const;

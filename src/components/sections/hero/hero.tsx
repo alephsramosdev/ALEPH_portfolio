@@ -6,6 +6,7 @@ import { FigmaButton } from "@/components/ui/figma/button";
 import { SplitLetters, SplitWords, textOf } from "@/components/ui/split-letters";
 import { Emphasis } from "@/components/ui/text";
 import { projects } from "@/config/projects";
+import { asset } from "@/lib/asset";
 import { siteConfig } from "@/config/site";
 import { HeroIntro } from "./hero-intro";
 import { HeroWheel, type WheelCard } from "./hero-wheel";
@@ -23,7 +24,7 @@ const wheelCards: WheelCard[] = projects
     title: project.title,
     category: project.category,
     tone: project.tone,
-    image: hasWheelImage(project.slug) ? `/projects/${project.slug}/${WHEEL_IMAGE}` : undefined,
+    image: hasWheelImage(project.slug) ? asset(`/projects/${project.slug}/${WHEEL_IMAGE}`) : undefined,
   }))
   .sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)));
 

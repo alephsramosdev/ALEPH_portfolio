@@ -96,7 +96,7 @@ Ao terminar, exporte cada quadro em JPG @2x com o mesmo nome e coloque em `publi
 | steel-conecta | hexa | 1: rival · 2: mosaico · 3: telas |
 | r-solucoes-transportes | hexa | 1: mosaico · 2: telas · 3: quatro |
 | recompre-joias | hexa | 1: rival · 2: telas · 3: mosaico |
-| nury-viagens | hexa | 1: mosaico · 2: rival · 3: telas |
+| nuri-viagens | hexa | 1: mosaico · 2: rival · 3: telas |
 | sitio-esperanca | hexa | 1: rival · 2: mosaico · 3: divisao |
 | loja-milena-kerbage | hexa | 1: mosaico · 2: telas · 3: rival |
 
@@ -120,7 +120,7 @@ Três estilos alternados na ordem da lista: hexa, rival, mosaico.
 | steel-conecta | mosaico |
 | r-solucoes-transportes | hexa |
 | recompre-joias | rival |
-| nury-viagens | mosaico |
+| nuri-viagens | mosaico |
 | sitio-esperanca | hexa |
 | loja-milena-kerbage | rival |
 
@@ -179,6 +179,6 @@ Quadro **840 × 1000 px** (retrato 21:25, o formato do card da roda); exporte em
 | steel-conecta | duplo |
 | r-solucoes-transportes | topo |
 | recompre-joias | lado |
-| nury-viagens | duplo |
+| nuri-viagens | duplo |
 | sitio-esperanca | topo |
 | loja-milena-kerbage | lado |

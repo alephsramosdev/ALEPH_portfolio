@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     // 90 para as mídias dos projetos, que precisam de muita qualidade.
     qualities: [75, 90],
+    // Imagens do bucket R2 (produção). Ver src/lib/asset.ts.
+    remotePatterns: [new URL("https://pub-c28b2efe3f7b4a7592d943096605b092.r2.dev/**")],
   },
 };
 

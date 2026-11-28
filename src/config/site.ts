@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 /**
  * Dados do site usados em SEO, metadados, Open Graph e JSON-LD.
  * Ajuste aqui: nome, cargo, descrição e redes sociais.
@@ -35,10 +36,10 @@ export const siteConfig = {
     name: "Aleph Ramos",
     jobTitle: "Desenvolvedor de software",
     /** Foto em /public (ex.: "/images/avatar.jpg"). Vazio = inicial do nome. */
-    avatar: "/images/aleph.jpg" as string,
+    avatar: asset("/images/aleph.jpg") as string,
     /** Fotos da seção Sobre. Vazio = espaço reservado no lugar da foto. */
     photos: {
-      personal: "/images/aleph-pessoal.jpg" as string,
+      personal: asset("/images/aleph-pessoal.jpg") as string,
       corporate: "" as string,
     },
   },
