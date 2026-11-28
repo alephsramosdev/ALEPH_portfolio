@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { MorphFlight } from "@/components/sections/projects/project-morph";
 import { projectPath, projectTransitionName, type Project } from "@/config/projects";
 import { MoreLink, MoreMedia, MoreRow } from "./case-study.styles";
@@ -15,6 +15,7 @@ export function MoreCard({ project, children }: { project: Project; children: Re
 
   return (
     <MoreLink
+      style={project.accent ? ({ "--project-accent": project.accent } as CSSProperties) : undefined}
       href={projectPath(project.slug)}
       prefetch
       transitionTypes={["nav-forward"]}

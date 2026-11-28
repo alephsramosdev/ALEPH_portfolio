@@ -23,13 +23,6 @@ export const ProjectsSection = styled.section(({ theme }) => ({
   scrollMarginTop: theme.space[8],
 }));
 
-/** Área do título da seção, centralizado como no Sobre. */
-export const Header = styled.div(({ theme }) => ({
-  display: "flex",
-  justifyContent: "center",
-  marginBottom: theme.space[16],
-}));
-
 export const Grid = styled.div(({ theme }) => ({
   display: "grid",
   gridTemplateColumns: "minmax(0, 1fr)",
@@ -40,8 +33,19 @@ export const Grid = styled.div(({ theme }) => ({
     rowGap: theme.space[24],
     // A coluna da direita desce sem mudar a altura das linhas.
     paddingBottom: OFFSET,
-    "& > :nth-of-type(even)": { transform: `translateY(${OFFSET})` },
+    // Calculado pelos cards visíveis (o filtro esconde alguns), não pela posição no HTML.
+    "& > [data-col='right']": { transform: `translateY(${OFFSET})` },
   },
+}));
+
+/** Linha de cima: o desenho "projetos" à esquerda e o filtro à direita. No celular, empilhada. */
+export const Toolbar = styled.div(({ theme }) => ({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  gap: theme.space[8],
+  marginBottom: theme.space[16],
+  [theme.mq.sm]: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
 }));
 
 /** Casca de cada projeto na grade (a animação de rolagem usa como gatilho). */
@@ -122,7 +126,8 @@ export const Title = styled.h3(({ theme }) => ({
   letterSpacing: "-0.02em",
   color: theme.colors.label,
   transition: `color ${theme.motion.duration.base} ${theme.motion.easing.standard}`,
-  [theme.mq.hover]: { [`${Card}:hover &`]: { color: theme.colors.azure } },
+  // No hover, a cor predominante do projeto (--project-accent no card); sem ela, o azul.
+  [theme.mq.hover]: { [`${Card}:hover &`]: { color: `var(--project-accent, ${theme.colors.azure})` } },
 }));
 
 const small = {

@@ -1,6 +1,7 @@
+import type { CSSProperties } from "react";
 import { WideContainer } from "@/components/layout/wide-container";
 import { ScribbleTitle } from "@/components/ui/scribble-title";
-import { projects, type Project } from "@/config/projects";
+import { PROJECT_KINDS, projects, type Project } from "@/config/projects";
 import { ProjectMedia } from "./project-media";
 import { ProjectPoster } from "./project-poster";
 import { ProjectMorph } from "./project-morph";
@@ -10,7 +11,6 @@ import {
   CardLink,
   Category,
   Description,
-  Header,
   MediaFrame,
   MediaInner,
   Meta,
@@ -21,6 +21,16 @@ import {
 
 /** Quantos projetos aparecem antes do "carregar todos". */
 const INITIAL = 4;
+
+/** Opções do filtro: "Todos" e cada categoria que tem projeto, com a contagem. */
+const FILTERS = [
+  { value: "todos", label: "Todos", count: projects.length },
+  ...PROJECT_KINDS.map(({ kind, label }) => ({
+    value: kind,
+    label,
+    count: projects.filter((project) => project.kind === kind).length,
+  })).filter((option) => option.count > 0),
+];
 
 /** Mídia 4:3 do projeto (vídeo, imagem ou o espaço reservado na cor dele). */
 export function ProjectCover({ project, sizes }: { project: Project; sizes?: string }) {
@@ -33,7 +43,11 @@ export function ProjectCover({ project, sizes }: { project: Project; sizes?: str
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <Card id={`projeto-${project.slug}`} data-card="">
+    <Card
+      id={`projeto-${project.slug}`}
+      data-card=""
+      style={project.accent ? ({ "--project-accent": project.accent } as CSSProperties) : undefined}
+    >
       <CardLink slug={project.slug} origin="list" prefetch>
         {/* A mídia "voa" até virar a capa da página do projeto (e volta). */}
         <ProjectMorph slug={project.slug} origin="list">
@@ -60,10 +74,13 @@ export function Projects() {
   return (
     <ProjectsSection id="projetos" aria-labelledby="projetos-titulo">
       <WideContainer>
-        <Header>
-          <ScribbleTitle id="projetos-titulo">projetos</ScribbleTitle>
-        </Header>
-        <ProjectsGrid initial={INITIAL} slugs={projects.map((project) => project.slug)}>
+        <ProjectsGrid
+          initial={INITIAL}
+          slugs={projects.map((project) => project.slug)}
+          kinds={projects.map((project) => project.kind)}
+          filters={FILTERS}
+          title={<ScribbleTitle id="projetos-titulo">projetos</ScribbleTitle>}
+        >
           {projects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}

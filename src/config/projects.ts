@@ -29,6 +29,18 @@ export type ProjectMedia =
 /** Cor do projeto: uma das cores da marca (card da hero, espaço reservado). */
 export type ProjectTone = BrandTone;
 
+/** Tipo do projeto, para o filtro da seção Projetos. */
+export type ProjectKind = "erp" | "ecommerce" | "site" | "app" | "ia";
+
+/** Categorias do filtro, na ordem em que aparecem. */
+export const PROJECT_KINDS: { kind: ProjectKind; label: string }[] = [
+  { kind: "erp", label: "ERP e sistemas" },
+  { kind: "ecommerce", label: "E-commerce" },
+  { kind: "site", label: "Sites" },
+  { kind: "app", label: "Apps" },
+  { kind: "ia", label: "IA" },
+];
+
 /** Conteúdo da página de detalhe (estudo de caso). */
 export type CaseStudy = {
   client: string;
@@ -52,6 +64,8 @@ export type Project = {
   title: string;
   /** Aparece à direita do título, em maiúsculas. */
   category: string;
+  /** Tipo, para o filtro da seção Projetos. */
+  kind: ProjectKind;
   description: string;
   /** Linha de baixo, ex.: "Next.js + PostgreSQL". */
   stack: string;
@@ -61,6 +75,10 @@ export type Project = {
   media?: ProjectMedia;
   /** Link externo do projeto (site no ar), mostrado no detalhe. */
   href?: string;
+  /** Cor predominante do projeto (hex): o fundo desfocado do topo do detalhe. */
+  accent?: string;
+  /** Sistema interno, sem acesso público: o detalhe mostra "URL privada". */
+  privateUrl?: boolean;
   caseStudy: CaseStudy;
 };
 
@@ -68,8 +86,10 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "erp-fast",
+    accent: "#E1251B",
     title: "ERP Fast",
     category: "Sistema web",
+    kind: "erp",
     description:
       "O sistema interno da maior rede de construção a seco do Brasil: vendas, CRM, gamificação, RH, auditoria e NPS.",
     stack: "Next.js + FastAPI + PostgreSQL",
@@ -101,8 +121,10 @@ export const projects: Project[] = [
   },
   {
     slug: "qg-dnv",
+    accent: "#E1251B",
     title: "QG e Agente DNV",
     category: "IA para diretoria",
+    kind: "ia",
     description:
       "Central da diretoria da Fast com o Agente DNV: lê o WhatsApp e os números do varejo e transforma em planos de ação.",
     stack: "Next.js + FastAPI + LLMs",
@@ -132,8 +154,10 @@ export const projects: Project[] = [
   },
   {
     slug: "app-fast",
+    accent: "#E1251B",
     title: "Fast Hub",
     category: "App iOS",
+    kind: "app",
     description:
       "App para gerentes aprovarem orçamentos e descontos da rede Fast direto do celular, em segundos.",
     stack: "React Native + Expo",
@@ -155,8 +179,10 @@ export const projects: Project[] = [
   },
   {
     slug: "loja-fast",
+    accent: "#E1251B",
     title: "Loja Fast",
     category: "E-commerce",
+    kind: "ecommerce",
     description:
       "Loja online de drywall, steel frame e casas prontas, com catálogo técnico, carrinho e checkout com Pix.",
     stack: "Next.js + Panda CSS + FastAPI",
@@ -179,8 +205,10 @@ export const projects: Project[] = [
   },
   {
     slug: "erp-le-ange",
+    accent: "#8DBB3C",
     title: "Sistema Le Ange",
     category: "ERP de hotelaria",
+    kind: "erp",
     description:
       "ERP da Pousada Le Ange: reservas, mapa de ocupação, financeiro, estoque, guia do hóspede e atendimento.",
     stack: "Next.js + PostgreSQL",
@@ -210,32 +238,44 @@ export const projects: Project[] = [
   },
   {
     slug: "atelie-milena-kerbage",
-    title: "Ateliê Milena Kerbage",
-    category: "ERP + loja",
+    accent: "#798568",
+    title: "ERP Milena Kerbage",
+    category: "ERP",
+    kind: "erp",
     description:
-      "Sistema do ateliê de enxoval bordado: funil de vendas, leads e clientes, painel do mês e a loja online.",
-    stack: "Next.js + Emotion + PostgreSQL",
+      "ERP do ateliê de enxoval bordado, integrado direto à API oficial da Meta: WhatsApp e Instagram no mesmo funil de vendas.",
+    stack: "Next.js + PostgreSQL + API oficial da Meta",
     year: 2026,
     tone: "yolk",
-    href: "https://www.ateliemilenakerbage.com.br",
+    privateUrl: true,
     media: { kind: "image", src: "/projects/atelie-milena-kerbage/molde-capa.png" },
     caseStudy: {
       client: "Ateliê Milena Kerbage",
       role: "Design e desenvolvimento full-stack",
-      scope: "ERP, loja, WhatsApp",
+      scope: "ERP, WhatsApp e Instagram",
       lead: "Um ateliê artesanal com a organização de uma empresa grande, sem perder o carinho de cada peça.",
       story:
-        "Cada enxoval começa numa conversa e termina numa entrega. Desenhei o painel em volta desse caminho, do lead ao pedido, e uma loja que vende *como o ateliê fala*.",
-      problem: "Pedidos e orçamentos controlados de cabeça e pelo WhatsApp.",
-      solution: "Painel do mês, funil de vendas em kanban, leads e clientes, e loja com edição do mês.",
-      result: "Vendas e atendimento num só lugar, com a loja lendo o mesmo catálogo do sistema.",
+        "Cada enxoval começa numa conversa no WhatsApp ou no Instagram e termina numa entrega. Integrei o ERP direto à *API oficial da Meta*: as mensagens dos dois canais caem no mesmo funil, ligadas à ficha de cada cliente.",
+      problem: "Pedidos e orçamentos controlados de cabeça, com as conversas espalhadas entre WhatsApp e Instagram.",
+      solution: "Integração direta com a API oficial da Meta (WhatsApp e Instagram), funil em kanban, fichas de clientes e painel do mês.",
+      result: "Atendimento dos dois canais e vendas num só lugar, sem depender de ferramentas de terceiros.",
+      modules: [
+        { name: "API oficial da Meta", description: "Integração direta com WhatsApp e Instagram, sem intermediários: mensagens, mídias e status em tempo real." },
+        { name: "Conversas", description: "Caixa única dos dois canais, com respostas rápidas, notas internas e responsável por conversa." },
+        { name: "Funil de vendas", description: "Kanban do primeiro contato ao fechamento, com valor por etapa e conversão do mês." },
+        { name: "Fichas de clientes", description: "Dados do bebê, campanha de origem, histórico e arquivos de cada cliente." },
+        { name: "Painel do mês", description: "Entrada no funil, ritmo de vendas, projeção e ticket médio num relance." },
+        { name: "Equipe e acessos", description: "Usuários, funções e permissões de cada pessoa do ateliê." },
+      ],
       gallery: ["/projects/atelie-milena-kerbage/molde-galeria-1.png", "/projects/atelie-milena-kerbage/molde-galeria-2.png", "/projects/atelie-milena-kerbage/molde-galeria-3.png", "/projects/atelie-milena-kerbage/molde-galeria-4.png", "/projects/atelie-milena-kerbage/molde-galeria-5.png", "/projects/atelie-milena-kerbage/molde-galeria-6.png"],
     },
   },
   {
     slug: "site-le-ange",
+    accent: "#8DBB3C",
     title: "Pousada Le Ange",
     category: "Site",
+    kind: "site",
     description:
       "Site das unidades Serra e Mar, com pacotes de fim de semana, acomodações e reserva pelo WhatsApp.",
     stack: "React + Vite + Firebase",
@@ -258,8 +298,10 @@ export const projects: Project[] = [
   },
   {
     slug: "site-fast",
+    accent: "#E1251B",
     title: "Site Fast",
     category: "Site institucional",
+    kind: "site",
     description:
       "Site da maior rede de construção a seco do Brasil, com calculadora de materiais e mapa das lojas.",
     stack: "Next.js + Supabase",
@@ -284,6 +326,7 @@ export const projects: Project[] = [
     slug: "kdea",
     title: "KDEA",
     category: "Site",
+    kind: "site",
     // Textos provisórios: revisar.
     description: "Site institucional desenvolvido para a KDEA.",
     stack: "Next.js",
@@ -307,6 +350,7 @@ export const projects: Project[] = [
     slug: "sofa-express",
     title: "Sofá Express",
     category: "E-commerce",
+    kind: "ecommerce",
     // Textos provisórios: revisar.
     description: "Loja online de sofás, do catálogo ao pedido.",
     stack: "Web",
@@ -329,6 +373,7 @@ export const projects: Project[] = [
     slug: "fast-homes",
     title: "Fast Homes",
     category: "Casas prontas",
+    kind: "site",
     // Textos provisórios: revisar.
     description: "Vitrine das casas prontas em construção a seco da Fast.",
     stack: "Web",
@@ -351,6 +396,7 @@ export const projects: Project[] = [
     slug: "steel-conecta",
     title: "Steel Conecta",
     category: "Plataforma",
+    kind: "erp",
     // Textos provisórios: revisar.
     description: "Plataforma que conecta quem constrói em steel frame.",
     stack: "Web",
@@ -373,6 +419,7 @@ export const projects: Project[] = [
     slug: "r-solucoes-transportes",
     title: "R Soluções e Transportes",
     category: "Site",
+    kind: "site",
     // Textos provisórios: revisar.
     description: "Site da transportadora, com serviços e contato direto.",
     stack: "Web",
@@ -395,6 +442,7 @@ export const projects: Project[] = [
     slug: "recompre-joias",
     title: "Recompre Joias",
     category: "E-commerce",
+    kind: "ecommerce",
     // Textos provisórios: revisar.
     description: "Loja online de joias, com catálogo e compra simples.",
     stack: "Web",
@@ -417,6 +465,7 @@ export const projects: Project[] = [
     slug: "nury-viagens",
     title: "Nury Viagens",
     category: "Site",
+    kind: "site",
     // Textos provisórios: revisar.
     description: "Site da agência de viagens, com roteiros e atendimento.",
     stack: "Web",
@@ -437,24 +486,54 @@ export const projects: Project[] = [
   },
   {
     slug: "sitio-esperanca",
+    accent: "#084734",
     title: "Sítio Esperança",
     category: "Site",
-    // Textos provisórios: revisar.
-    description: "Site do Sítio Esperança, com espaço, fotos e reservas.",
-    stack: "Web",
-    year: 2026,
-    tone: "sky",
+    kind: "site",
+    description:
+      "Site da hospedagem em Miguel Pereira (RJ): suítes, atrações, passeios da cidade, eventos e reserva online ou pelo WhatsApp.",
+    stack: "Next.js + React",
+    year: 2024,
+    tone: "white",
+    href: "https://www.sitioesperancamp.com.br",
     media: { kind: "image", src: "/projects/sitio-esperanca/molde-capa.png" },
     caseStudy: {
       client: "Sítio Esperança",
       role: "Design e desenvolvimento",
-      scope: "Web",
-      lead: "Site do Sítio Esperança, com espaço, fotos e reservas.",
-      story: "Texto do estudo de caso em breve.",
-      problem: "Em breve.",
-      solution: "Em breve.",
-      result: "Em breve.",
-      gallery: ["/projects/sitio-esperanca/molde-galeria-1.png", "/projects/sitio-esperanca/molde-galeria-2.png", "/projects/sitio-esperanca/molde-galeria-3.png"],
+      scope: "Web, mobile, reservas",
+      lead: "Um site que faz a pessoa sentir o sítio antes de chegar, e reservar sem sair dele.",
+      story:
+        "Hospedagem se vende pela foto. O site abre com o jardim e a piscina em tela cheia, mostra as atrações e os passeios de Miguel Pereira e leva cada suíte para uma página própria, com tudo o que ela oferece e o *Reservar agora* sempre à mão.",
+      problem: "As reservas dependiam de conversa no WhatsApp e de anúncios em sites de terceiros.",
+      solution: "Site com as seis suítes, atrações, avaliações do Google, eventos e reserva direta pelo motor de reservas ou pelo WhatsApp.",
+      result: "Os hóspedes chegam à reserva já conhecendo a suíte, e o sítio tem um canal próprio para vender diárias e eventos.",
+      gallery: ["/projects/sitio-esperanca/molde-galeria-1.png", "/projects/sitio-esperanca/molde-galeria-2.png", "/projects/sitio-esperanca/molde-galeria-3.png", "/projects/sitio-esperanca/molde-galeria-4.png", "/projects/sitio-esperanca/molde-galeria-5.png", "/projects/sitio-esperanca/molde-galeria-6.png"],
+    },
+  },
+  {
+    slug: "loja-milena-kerbage",
+    accent: "#798568",
+    title: "Loja Milena Kerbage",
+    category: "E-commerce",
+    kind: "ecommerce",
+    description:
+      "Loja online do ateliê de enxoval bordado: pronta entrega, peças personalizadas e a edição do mês, com o pedido fechado pelo WhatsApp.",
+    stack: "Next.js + Emotion + PostgreSQL",
+    year: 2026,
+    tone: "white",
+    href: "https://loja.ateliemilenakerbage.com.br",
+    media: { kind: "image", src: "/projects/loja-milena-kerbage/molde-capa.png" },
+    caseStudy: {
+      client: "Ateliê Milena Kerbage",
+      role: "Design e desenvolvimento full-stack",
+      scope: "Web, mobile, catálogo",
+      lead: "Uma loja que mostra o bordado de perto e deixa a mãe montar o enxoval no próprio ritmo.",
+      story:
+        "Enxoval é uma compra afetiva e cheia de detalhes. A loja mostra cada peça em fotos grandes, separa o que está *pronto para levar* do que é feito sob medida e leva o pedido para a conversa com o ateliê.",
+      problem: "Catálogo enviado foto por foto no WhatsApp, sem um lugar para ver todas as peças.",
+      solution: "Loja com pronta entrega, personalizados, edição do mês, busca e sacola enviada pelo WhatsApp.",
+      result: "As clientes chegam à conversa já sabendo o que querem, com o catálogo sempre atualizado pelo ERP.",
+      gallery: ["/projects/loja-milena-kerbage/molde-galeria-1.png", "/projects/loja-milena-kerbage/molde-galeria-2.png", "/projects/loja-milena-kerbage/molde-galeria-3.png", "/projects/loja-milena-kerbage/molde-galeria-4.png", "/projects/loja-milena-kerbage/molde-galeria-5.png", "/projects/loja-milena-kerbage/molde-galeria-6.png"],
     },
   },
 ];

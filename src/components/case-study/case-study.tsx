@@ -73,7 +73,7 @@ export function CaseStudy({ project }: { project: Project }) {
   return (
     <CaseStudyScene slug={project.slug}>
       <Hero aria-labelledby="projeto-titulo">
-        <CaseStudyWaves />
+        <CaseStudyWaves color={project.accent} />
         <Frame>
           <TitleRow>
             <Title id="projeto-titulo" data-enter="title">
@@ -111,6 +111,12 @@ export function CaseStudy({ project }: { project: Project }) {
                         Visitar ↗
                       </a>
                     </dd>
+                  </Fact>
+                )}
+                {!project.href && project.privateUrl && (
+                  <Fact data-enter="fact">
+                    <dt>Site</dt>
+                    <dd>URL privada</dd>
                   </Fact>
                 )}
               </Facts>

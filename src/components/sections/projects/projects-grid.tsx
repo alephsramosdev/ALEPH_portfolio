@@ -5,7 +5,8 @@ import { Children, useRef, useState, useSyncExternalStore, type ReactNode } from
 import { flushSync } from "react-dom";
 import { gsap, prefersReducedMotion, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { lastOpenedProject } from "./opened-project";
-import { Count, Grid, LoadMore, LoadMoreRow, Slot, Underline } from "./projects.styles";
+import { CategoryFilter, type FilterOption } from "./category-filter";
+import { Count, Grid, LoadMore, LoadMoreRow, Slot, Toolbar, Underline } from "./projects.styles";
 
 function subscribeToHash(onChange: () => void) {
   window.addEventListener("hashchange", onChange);
@@ -43,6 +44,12 @@ type ProjectsGridProps = {
   initial: number;
   /** Slugs na mesma ordem dos cards (para abrir já expandido ao voltar). */
   slugs: string[];
+  /** Tipo de cada card, na mesma ordem (para o filtro). */
+  kinds: string[];
+  /** Categorias do filtro com a contagem ("todos" primeiro). */
+  filters: FilterOption[];
+  /** Título da seção, à esquerda do filtro. */
+  title: ReactNode;
   children: ReactNode;
 };
 
@@ -53,10 +60,13 @@ type ProjectsGridProps = {
  * Entrada: cada card sobe e aparece enquanto o zoom da imagem assenta, e o
  * texto vem logo depois. Toca uma vez por card, sem ficar presa à rolagem.
  */
-export function ProjectsGrid({ initial, slugs, children }: ProjectsGridProps) {
+export function ProjectsGrid({ initial, slugs, kinds, filters, title, children }: ProjectsGridProps) {
   const items = Children.toArray(children);
   const remaining = Math.max(items.length - initial, 0);
   const [opened, setExpanded] = useState(remaining === 0);
+  // Categoria escolhida: "todos" segue a lista com "carregar todos"; uma
+  // categoria mostra todos os projetos dela.
+  const [filter, setFilter] = useState("todos");
   const ref = useRef<HTMLDivElement>(null);
 
   // A lista já abre completa quando o projeto em foco estava escondido: ao
@@ -131,17 +141,58 @@ export function ProjectsGrid({ initial, slugs, children }: ProjectsGridProps) {
     });
   };
 
+  const isVisible = (index: number) =>
+    filter === "todos" ? expanded || index < initial : kinds[index] === filter;
+  // Coluna de cada card visível (a da direita desce, como na referência).
+  let order = 0;
+  const columns = items.map((_, index) => (isVisible(index) ? (order++ % 2 === 1 ? "right" : "left") : undefined));
+
+  /**
+   * Troca de categoria: o grid some rápido, a lista muda e os cards da
+   * categoria entram com a mesma animação da rolagem. Se o topo da lista
+   * ficou acima da tela, volta até ele.
+   */
+  const changeFilter = (next: string) => {
+    const wrapper = ref.current;
+    const grid = wrapper?.querySelector<HTMLElement>("#lista-projetos");
+    if (!wrapper || !grid || prefersReducedMotion()) {
+      setFilter(next);
+      return;
+    }
+    gsap.to(grid, {
+      autoAlpha: 0,
+      y: 16,
+      duration: 0.2,
+      ease: "power2.in",
+      onComplete: () => {
+        flushSync(() => setFilter(next));
+        const shown = [...grid.querySelectorAll<HTMLElement>("[data-slot]:not([hidden])")];
+        shown.forEach((slot) => triggers.current.get(slot)?.kill());
+        hideSlots(shown);
+        gsap.set(grid, { autoAlpha: 1, y: 0 });
+        revealSlots(shown);
+        const top = wrapper.getBoundingClientRect().top;
+        if (top < 0) window.scrollTo({ top: window.scrollY + top - 120, behavior: "instant" });
+      },
+    });
+  };
+
   return (
     <div ref={ref}>
+      <Toolbar>
+        {title}
+        <CategoryFilter options={filters} value={filter} onChange={changeFilter} />
+      </Toolbar>
+
       <Grid id="lista-projetos">
         {items.map((item, index) => (
-          <Slot key={slugs[index] ?? index} data-slot="" hidden={!expanded && index >= initial}>
+          <Slot key={slugs[index] ?? index} data-slot="" data-col={columns[index]} hidden={!isVisible(index)}>
             {item}
           </Slot>
         ))}
       </Grid>
 
-      {!expanded && remaining > 0 && (
+      {filter === "todos" && !expanded && remaining > 0 && (
         <LoadMoreRow data-load-more="">
           <LoadMore
             type="button"

@@ -6,7 +6,7 @@ import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 
 /**
  * Ondas do topo do estudo de caso (na referência, um tecido roxo com grão;
- * aqui, nos azuis da marca sobre o creme): manchas elípticas suaves que
+ * aqui, na cor predominante de cada projeto, sobre o creme): manchas elípticas suaves que
  * descem do topo para a direita, deixando a coluna da capa limpa. O grão vem
  * da textura global.
  *
@@ -40,18 +40,36 @@ const Layer = styled.div({
 const blob = (color: string, x: number, y: number, w: number, h: number, alpha = 1) =>
   `radial-gradient(${w}% ${h}% at ${x}% ${y}%, color-mix(in srgb, ${color} ${alpha * 100}%, transparent), transparent 70%)`;
 
-const back = [
-  blob("var(--color-mist)", 78, 18, 46, 62),
-  blob("var(--color-sky)", 86, 10, 30, 40, 0.8),
-  blob("var(--color-mist)", 58, 0, 36, 30),
-].join(", ");
+/** Tinta da cor misturada ao branco (0–1 = quanto da cor fica). */
+const tint = (color: string, amount: number) => `color-mix(in srgb, ${color} ${amount * 100}%, white)`;
 
-const front = [
-  blob("var(--color-azure)", 94, 0, 22, 26, 0.45),
-  blob("var(--color-sky)", 66, 6, 22, 22, 0.6),
-].join(", ");
+/**
+ * As duas camadas a partir de uma cor só: tons claros dela ao fundo e a cor
+ * pura, com transparência, na frente. Sem cor, os azuis da marca.
+ */
+function layers(color?: string) {
+  if (!color) {
+    return {
+      back: [
+        blob("var(--color-mist)", 78, 18, 46, 62),
+        blob("var(--color-sky)", 86, 10, 30, 40, 0.8),
+        blob("var(--color-mist)", 58, 0, 36, 30),
+      ].join(", "),
+      front: [blob("var(--color-azure)", 94, 0, 22, 26, 0.45), blob("var(--color-sky)", 66, 6, 22, 22, 0.6)].join(", "),
+    };
+  }
+  return {
+    back: [
+      blob(tint(color, 0.22), 78, 18, 46, 62),
+      blob(tint(color, 0.45), 86, 10, 30, 40, 0.8),
+      blob(tint(color, 0.18), 58, 0, 36, 30),
+    ].join(", "),
+    front: [blob(color, 94, 0, 22, 26, 0.4), blob(tint(color, 0.55), 66, 6, 22, 22, 0.6)].join(", "),
+  };
+}
 
-export function CaseStudyWaves() {
+export function CaseStudyWaves({ color }: { color?: string }) {
+  const { back, front } = layers(color);
   const ref = useRef<HTMLDivElement>(null);
 
   useGSAP(

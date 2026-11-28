@@ -352,7 +352,7 @@ export const MoreGrid = styled.div(({ theme }) => ({
 export const MoreLink = styled(Link)(({ theme }) => ({
   display: "block",
   color: "inherit",
-  "&:hover p:first-of-type": { color: theme.colors.azure },
+  "&:hover p:first-of-type": { color: `var(--project-accent, ${theme.colors.azure})` },
 }));
 
 export const MoreMedia = styled.div(({ theme }) => ({

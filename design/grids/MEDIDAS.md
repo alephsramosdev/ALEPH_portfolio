@@ -98,6 +98,7 @@ Ao terminar, exporte cada quadro em JPG @2x com o mesmo nome e coloque em `publi
 | recompre-joias | hexa | 1: rival · 2: telas · 3: mosaico |
 | nury-viagens | hexa | 1: mosaico · 2: rival · 3: telas |
 | sitio-esperanca | hexa | 1: rival · 2: mosaico · 3: divisao |
+| loja-milena-kerbage | hexa | 1: mosaico · 2: telas · 3: rival |
 
 ## Capas (seção Projetos)
 
@@ -121,6 +122,7 @@ Três estilos alternados na ordem da lista: hexa, rival, mosaico.
 | recompre-joias | rival |
 | nury-viagens | mosaico |
 | sitio-esperanca | hexa |
+| loja-milena-kerbage | rival |
 
 ## Galeria do detalhe ("Do projeto")
 
@@ -179,3 +181,4 @@ Quadro **840 × 1000 px** (retrato 21:25, o formato do card da roda); exporte em
 | recompre-joias | lado |
 | nury-viagens | duplo |
 | sitio-esperanca | topo |
+| loja-milena-kerbage | lado |
