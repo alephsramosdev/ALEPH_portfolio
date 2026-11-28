@@ -7,15 +7,7 @@ import {
   ButtonSpot,
   Card,
   CardSurface,
-  EdgeX,
-  EdgeY,
   Email,
-  Grip,
-  Invert,
-  Measure,
-  RightRail,
-  Selection,
-  TitleWrap,
   Intro,
   Offer,
   Reach,
@@ -36,26 +28,9 @@ export function Contact() {
       <Card data-card="">
         <CardSurface data-surface="" aria-hidden />
         <Top>
-          <TitleWrap data-select="">
-            <Title id="contato-titulo" aria-label="Contato" data-anim="title">
-              <SplitLetters copy={false}>Contato</SplitLetters>
-            </Title>
-            {/* Seleção do Figma arrastada pela rolagem, invertendo as cores. */}
-            <Selection aria-hidden data-select-box="">
-              <Invert />
-              <EdgeX data-edge="top" />
-              <EdgeX data-edge="bottom" />
-              <EdgeY data-edge="left" />
-              <Grip data-corner="tl" />
-              <Grip data-corner="bl" />
-              <RightRail>
-                <EdgeY data-edge="right" />
-                <Grip data-corner="tr" />
-                <Grip data-corner="br" />
-                <Measure data-select-size="" />
-              </RightRail>
-            </Selection>
-          </TitleWrap>
+          <Title id="contato-titulo" aria-label="Contato" data-anim="title">
+            <SplitLetters copy={false}>Contato</SplitLetters>
+          </Title>
           <Intro data-anim="words">
             <SplitWords>
               Me conte o que você está construindo e para onde quer levar. Se

@@ -13,8 +13,6 @@ import { ContactSection } from "./contact.styles";
  *
  * Depois, a entrada na linguagem da hero: "Contato" sobe letra por letra, os
  * textos palavra por palavra, os links em sequência e o botão é desenhado.
- * E, presa à rolagem, uma seleção do Figma arrastada sobre o título, que
- * inverte as cores por onde passa.
  */
 export function ContactScene({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
@@ -24,47 +22,8 @@ export function ContactScene({ children }: { children: ReactNode }) {
   useGSAP(
     () => {
       const root = ref.current;
-      if (!root) return;
+      if (!root || prefersReducedMotion()) return;
       const q = gsap.utils.selector(root);
-
-      // Seleção do Figma: a rolagem puxa a caixa para a direita sobre
-      // "Contato" (--p de 0 a 1) e a medida acompanha, como no editor.
-      const wrap = q("[data-select]")[0];
-      const box = q("[data-select-box]")[0];
-      const size = q("[data-select-size]")[0];
-      if (wrap && box && size) {
-        let full = { width: 0, height: 0 };
-        const measure = () => {
-          full = { width: box.offsetWidth, height: box.offsetHeight };
-        };
-        const paint = (p: number) => {
-          wrap.style.setProperty("--p", p.toFixed(4));
-          size.textContent = `${Math.max(1, Math.round(full.width * p))} × ${Math.round(full.height)}`;
-        };
-        measure();
-        if (prefersReducedMotion()) paint(1);
-        else {
-          const state = { p: 0.02 };
-          paint(state.p);
-          gsap.to(state, {
-            p: 1,
-            ease: "none",
-            onUpdate: () => paint(state.p),
-            scrollTrigger: {
-              trigger: wrap,
-              start: "top 85%",
-              end: "top 30%",
-              scrub: 0.6,
-              onRefresh: () => {
-                measure();
-                paint(state.p);
-              },
-            },
-          });
-        }
-      }
-
-      if (prefersReducedMotion()) return;
       const card = q("[data-card]")[0];
       const scroll = { trigger: card, start: "top bottom", end: "top 30%", scrub: 1 };
 
